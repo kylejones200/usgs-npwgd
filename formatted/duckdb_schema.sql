@@ -1,0 +1,11 @@
+-- USGS NPWGD v3 DuckDB schema
+
+-- BASE TABLE: data_dictionary
+-- BASE TABLE: locations
+-- BASE TABLE: locations_pennsylvania
+-- BASE TABLE: samples_chemistry
+-- BASE TABLE: water_chemistry_mid_atlantic
+-- BASE TABLE: water_chemistry_tutorial
+-- VIEW: mid_atlantic
+-- VIEW: samples_complete
+-- VIEW: water_chemistry
