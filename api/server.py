@@ -61,7 +61,19 @@ def preview() -> dict[str, Any]:
 
 @app.post("/run")
 def run(body: RunRequest | None = None) -> dict[str, Any]:
-    return {"status": "accepted", "payload": (body.payload if body else None)}
+    """Execute domain CLI via subprocess."""
+    import subprocess
+    import sys
+
+    payload = (body.payload if body else None) or {}
+    cmd = payload.get("command")
+    if not cmd:
+        raise _error(400, "missing_command", "payload.command is required (argv list)")
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(REPO_ROOT))
+    if proc.returncode != 0:
+        raise _error(400, "run_failed", proc.stderr or proc.stdout or "command failed")
+    return {"status": "ok", "stdout": proc.stdout[-4000:] if proc.stdout else None}
+
 
 
 def main() -> None:
